@@ -28,7 +28,7 @@ BETTER_AUTH_SECRET="replace-with-a-long-random-secret"
 BETTER_AUTH_URL="http://localhost:3000"
 ```
 
-## Gemini API key (free tier)
+## Gemini API key (free tier), if using AI
 
 Add this to `.env`:
 

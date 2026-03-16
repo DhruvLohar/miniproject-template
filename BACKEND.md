@@ -3,6 +3,8 @@
 This backend is intentionally designed as a reusable template.  
 You can use it as-is for small projects and scale it into larger products by adding new feature modules without changing the core architecture.
 
+> Context-doc policy: Do not create additional context `.md` files beyond `BACKEND.md`, `FRONTEND.md`, and `AI.md`. Keep these three files updated whenever new logic is added or curated for the project.
+
 ## Tech Stack
 * **Runtime:** Next.js Route Handlers (`app/api/...`)
 * **Database:** SQLite (Local, single-file database: `prisma/dev.db`)

@@ -2,6 +2,8 @@
 
 Use this template for AI features in a predictable, scalable way.
 
+> Context-doc policy: Do not create additional context `.md` files beyond `BACKEND.md`, `FRONTEND.md`, and `AI.md`. Keep these three files updated whenever new logic is added or curated for the project.
+
 ## 1) Decision Rule
 
 If a task can be solved by an LLM (text generation, extraction, classification, summarization, formatting, reasoning), implement it as:

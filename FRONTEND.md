@@ -3,6 +3,8 @@
 This frontend is a reusable template foundation, not a single-purpose app.  
 It is structured so teams can add new features quickly while keeping UI, state, and data boundaries clean.
 
+> Context-doc policy: Do not create additional context `.md` files beyond `BACKEND.md`, `FRONTEND.md`, and `AI.md`. Keep these three files updated whenever new logic is added or curated for the project.
+
 ## Tech Stack
 * **Framework:** Next.js (App Router)
 * **Styling:** Tailwind CSS + shadcn/ui
