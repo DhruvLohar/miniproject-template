@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { memo, useCallback, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
@@ -19,7 +19,7 @@ const loginSchema = z.object({
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 
-export function LoginForm() {
+function LoginFormComponent() {
   const router = useRouter();
   const login = useAuthStore((state) => state.login);
   const isLoading = useAuthStore((state) => state.isLoading);
@@ -33,7 +33,7 @@ export function LoginForm() {
     },
   });
 
-  const onSubmit = async (values: LoginFormValues) => {
+  const onSubmit = useCallback(async (values: LoginFormValues) => {
     setAuthError(null);
     const result = await login(values);
 
@@ -44,7 +44,11 @@ export function LoginForm() {
 
     router.push("/");
     router.refresh();
-  };
+  }, [login, router]);
+
+  const submitLabel = useMemo(() => {
+    return form.formState.isSubmitting || isLoading ? "Signing in..." : "Sign in";
+  }, [form.formState.isSubmitting, isLoading]);
 
   return (
     <Card className="w-full max-w-md">
@@ -86,7 +90,7 @@ export function LoginForm() {
           {authError ? <p className="text-sm text-red-500">{authError}</p> : null}
 
           <Button className="w-full" type="submit" disabled={form.formState.isSubmitting || isLoading}>
-            {form.formState.isSubmitting || isLoading ? "Signing in..." : "Sign in"}
+            {submitLabel}
           </Button>
 
           <p className="text-center text-sm text-zinc-600 dark:text-zinc-300">
@@ -100,3 +104,5 @@ export function LoginForm() {
     </Card>
   );
 }
+
+export const LoginForm = memo(LoginFormComponent);

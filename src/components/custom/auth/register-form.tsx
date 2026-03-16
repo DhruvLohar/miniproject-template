@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { memo, useCallback, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
@@ -20,7 +20,7 @@ const registerSchema = z.object({
 
 type RegisterFormValues = z.infer<typeof registerSchema>;
 
-export function RegisterForm() {
+function RegisterFormComponent() {
   const router = useRouter();
   const register = useAuthStore((state) => state.register);
   const isLoading = useAuthStore((state) => state.isLoading);
@@ -35,7 +35,7 @@ export function RegisterForm() {
     },
   });
 
-  const onSubmit = async (values: RegisterFormValues) => {
+  const onSubmit = useCallback(async (values: RegisterFormValues) => {
     setAuthError(null);
     const result = await register(values);
 
@@ -46,7 +46,13 @@ export function RegisterForm() {
 
     router.push("/");
     router.refresh();
-  };
+  }, [register, router]);
+
+  const submitLabel = useMemo(() => {
+    return form.formState.isSubmitting || isLoading
+      ? "Creating account..."
+      : "Create account";
+  }, [form.formState.isSubmitting, isLoading]);
 
   return (
     <Card className="w-full max-w-md">
@@ -98,9 +104,7 @@ export function RegisterForm() {
           {authError ? <p className="text-sm text-red-500">{authError}</p> : null}
 
           <Button className="w-full" type="submit" disabled={form.formState.isSubmitting || isLoading}>
-            {form.formState.isSubmitting || isLoading
-              ? "Creating account..."
-              : "Create account"}
+            {submitLabel}
           </Button>
 
           <p className="text-center text-sm text-zinc-600 dark:text-zinc-300">
@@ -114,3 +118,5 @@ export function RegisterForm() {
     </Card>
   );
 }
+
+export const RegisterForm = memo(RegisterFormComponent);

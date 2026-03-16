@@ -5,7 +5,7 @@ import { Label as LabelPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 
-function Label({
+function LabelComponent({
   className,
   ...props
 }: React.ComponentProps<typeof LabelPrimitive.Root>) {
@@ -20,5 +20,7 @@ function Label({
     />
   )
 }
+
+const Label = React.memo(LabelComponent)
 
 export { Label }

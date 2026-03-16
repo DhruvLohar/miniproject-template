@@ -2,7 +2,7 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+function InputComponent({ className, type, ...props }: React.ComponentProps<"input">) {
   return (
     <input
       type={type}
@@ -15,5 +15,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
     />
   )
 }
+
+const Input = React.memo(InputComponent)
 
 export { Input }

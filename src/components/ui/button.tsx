@@ -41,7 +41,7 @@ const buttonVariants = cva(
   }
 )
 
-function Button({
+function ButtonComponent({
   className,
   variant = "default",
   size = "default",
@@ -63,5 +63,7 @@ function Button({
     />
   )
 }
+
+const Button = React.memo(ButtonComponent)
 
 export { Button, buttonVariants }

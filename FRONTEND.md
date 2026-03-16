@@ -60,3 +60,4 @@ store/
 3. **API Calls:** Never use raw `fetch` or `axios` directly in UI components. Always wrap API calls in a custom hook inside `/hooks` using TanStack Query to ensure aggressive caching and clean loading states.
 4. **Auth State:** Authentication UI state must flow through `store/auth-store.ts`. Session hydration should happen once in the root layout via `auth-store-hydrator.tsx`, and components should consume state/actions from the store.
 5. **Scalability Rule:** Keep reusable UI and feature logic separate; avoid coupling `components/ui` with business/domain behavior.
+6. **Performance for AI-generated UI code:** In generated client components, export components with `memo(...)` by default, and use `useCallback` / `useMemo` where re-renders or expensive computations can be avoided.

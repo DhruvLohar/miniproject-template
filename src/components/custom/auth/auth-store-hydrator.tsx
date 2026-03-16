@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
+import { memo, useEffect } from "react";
 import { authClient } from "@/lib/auth-client";
 import { useAuthStore } from "@/store/auth-store";
 
-export function AuthStoreHydrator() {
+function AuthStoreHydratorComponent() {
   const sessionState = authClient.useSession();
   const setHydratedSession = useAuthStore((state) => state.setHydratedSession);
   const setAuthError = useAuthStore((state) => state.setAuthError);
@@ -42,3 +42,5 @@ export function AuthStoreHydrator() {
 
   return null;
 }
+
+export const AuthStoreHydrator = memo(AuthStoreHydratorComponent);
