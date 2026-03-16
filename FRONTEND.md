@@ -1,6 +1,7 @@
-# Frontend Architecture
+# Frontend Architecture (Scalable Template)
 
-This document outlines the frontend structure, tools, and conventions used in this Next.js starter template.
+This frontend is a reusable template foundation, not a single-purpose app.  
+It is structured so teams can add new features quickly while keeping UI, state, and data boundaries clean.
 
 ## Tech Stack
 * **Framework:** Next.js (App Router)
@@ -8,6 +9,11 @@ This document outlines the frontend structure, tools, and conventions used in th
 * **State Management:** Zustand (for global/client UI state)
 * **Data Fetching:** TanStack Query (React Query) + Axios
 * **Forms & Validation:** React Hook Form + Zod
+
+## Template Goals
+1. **Composable UI system:** Keep generic primitives in `components/ui`, feature logic in `components/custom`.
+2. **Predictable state model:** Local state for isolated UI, Zustand for cross-page/session state.
+3. **Feature-oriented growth:** Add pages/hooks/store slices by domain instead of piling logic into shared files.
 
 ## Folder Structure
 
@@ -20,6 +26,16 @@ components/
 └── custom/     # Feature-specific, complex components grouped by app feature (e.g., custom/auth/LoginForm, custom/dashboard/UserTable).
 hooks/          # Custom React hooks (e.g., useUsers wraping TanStack queries).
 store/          # Zustand store slices (e.g., auth-store for session/profile/actions).
+\`\`\`
+
+## Recommended Structure for New Features
+
+\`\`\`text
+app/<feature>/page.tsx                    # Route entry (prefer server component)
+components/custom/<feature>/*             # Feature UI
+hooks/use<Feature>.ts                     # Query/mutation wrappers
+store/<feature>-store.ts                  # Shared client state (only when needed)
+lib/<feature>/*                           # Shared helpers/types for feature
 \`\`\`
 
 ### Authentication UI Structure
@@ -43,3 +59,4 @@ store/
 2. **Server vs. Client Components:** Default to Server Components in the `app/` directory. Only use `"use client"` directive in `components/custom` or `components/ui` when hooks (useState, useQuery) or browser APIs are required.
 3. **API Calls:** Never use raw `fetch` or `axios` directly in UI components. Always wrap API calls in a custom hook inside `/hooks` using TanStack Query to ensure aggressive caching and clean loading states.
 4. **Auth State:** Authentication UI state must flow through `store/auth-store.ts`. Session hydration should happen once in the root layout via `auth-store-hydrator.tsx`, and components should consume state/actions from the store.
+5. **Scalability Rule:** Keep reusable UI and feature logic separate; avoid coupling `components/ui` with business/domain behavior.
